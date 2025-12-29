@@ -1,20 +1,14 @@
-import { Routes, Route, Navigate } from 'react-router-dom'
-import Home from './pages/Home'
-import Login from './pages/Login'
-import { useAuth } from './context/AuthContext'
+import { Routes, Route } from "react-router-dom";
+import Login from "./pages/Login";
+import ReporteServicio from "./pages/ReporteServicio";
 
 function App() {
-  const { user } = useAuth()
-
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
-      <Route
-        path="/"
-        element={user ? <Home /> : <Navigate to="/login" />}
-      />
+      <Route path="/" element={<ReporteServicio />} />
     </Routes>
-  )
+  );
 }
 
-export default App
+export default App;
